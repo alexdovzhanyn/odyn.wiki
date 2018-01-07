@@ -1,20 +1,38 @@
-This page will serve as a reference point for each of the different parts of the technology. 
-
-There are 2 main types of users:
-1. A node
-2. A miner
-
-Although these are separate use cases, they will need to utilize a central api server, so the entry for both is `odyn.rb`. The miner needs also to run a miner program. 
-
-### Node
+## Node
 It is the purpose of the node to broadcast transactions to other nodes and miners.
+All code for node-specific actions and tools go in the `/node` folder.
 
-All code for node-specific actions and tools go in the `/node` folder
+### Dev Environment Setup
+In order to develop parts of the blockchain that include communication between nodes and miners, it is important to populate the nodes.txt file with multiple IP entries. You will need at least 2 nodes running in order to test communication between them. You can do so by:
 
-### Miner
+1. Finding your external IP address
+2. Choosing a port for these nodes to run on. Ports 9999 and 9998 are a good option.
+3. You must port forward any ports you choose to use for your nodes
+4. In the nodes.txt file, make one entry per node that you expect to run. An example would look like:
+```
+63.123.1.43:9999
+63.123.1.43:9998
+63.123.1.43:9997
+```
+5. Notice how all IPs are the same, only the ports are different.
+6. Open up the node.rb file, change the **PORT** option to one of the ports you specify
+7. Start the node by running `ruby node/node.rb`
+8. Change the **PORT** option to another one of the ports you've chosen
+9. Start another node (in a new terminal window) using `ruby node/node.rb`
+10. Repeat steps 6 & 7 for as many nodes as you wish to run.
+
+### Simulating a Transaction
+
+After setting up your nodes, you may want to simulate a transaction between the nodes. A good way to test this is by either opening Postman and making a POST request to `/transactions/new` with the parameters: `amount`, `sender`, and `recipient`, or by popping open irb and running:
+```ruby
+Net::HTTP.new(IP_ADDRESS_HERE, PORT_OF_ONE_OF_THE_NODES).post("/transactions/new", parameterize({amount: 120, sender: 0, recipient: 1})).body
+```
+The result should be a post request from one of the nodes to the others, notifying them of a new transaction.
+
+## Miner
 The miner processes transactions by storing them in blocks and running a hashing algorithm to create a proof-of-work.
 
 All code for the miner goes in the `/miner` folder.
 
-### Blockchain
+## Blockchain
 The code behind the actual blockchain, such as the models for a block, chain, ledger, and transaction, are stored in `/lib`
