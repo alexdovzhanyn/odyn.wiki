@@ -23,11 +23,36 @@ In order to develop parts of the blockchain that include communication between n
 
 ### Simulating a Transaction
 
-After setting up your nodes, you may want to simulate a transaction between the nodes. A good way to test this is by either opening Postman and making a POST request to `/transactions/new` with the parameters: `amount`, `sender`, and `recipient`, or by popping open irb and running:
+After setting up your nodes, you may want to simulate a transaction between the nodes. A good way to test this is by popping open irb and running:
 ```ruby
-Net::HTTP.new(IP_ADDRESS_HERE, PORT_OF_ONE_OF_THE_NODES).post("/transactions/new", parameterize({amount: 120, sender: 0, recipient: 1})).body
+require 'net/http'
+require_relative 'lib/transation.rb'
+
+tx = Transaction.new(SENDER_PUBLIC_KEY, AMOUNT)
+Net::HTTP.new(IP_ADDRESS_HERE, PORT_OF_ONE_OF_THE_NODES).post(
+  "/transactions/new", 
+  parameterize({
+    amount: tx.amount, 
+    sender: tx.sender, 
+    recipient: tx.recipient,
+    id: tx.id,
+    timestamp: tx.timestamp,
+    signature: tx.signature
+  })).body
 ```
 The result should be a post request from one of the nodes to the others, notifying them of a new transaction.
+
+### Generating a wallet
+
+Wallets are based on ECDSA encryption key pairs. To generate a keypair, pop open irb and run:
+
+```ruby
+require 'wallet/wallet.rb'
+
+wallet = Wallet.new
+```
+
+After doing so, you should see a new .pem file in the wallet/keys folder. Furthermore, you can see your public key (wallet address) by typing `wallet.public_key_hex`. It is often useful to generate a fake keypair when testing the blockchain (in order to send tokens to another address, for example). To do this, you can manually run the code in the wallet.rb file within the `generate_ecdsa_keypair` method.
 
 ## Miner
 The miner processes transactions by storing them in blocks and running a hashing algorithm to create a proof-of-work.
