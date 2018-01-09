@@ -16,9 +16,9 @@ In order to develop parts of the blockchain that include communication between n
 ```
 5. Notice how all IPs are the same, only the ports are different.
 6. Open up the node.rb file, change the **PORT** option to one of the ports you specify
-7. Start the node by running `thor node_launcher:port IP_HERE`
+7. Start the node by running `thor node_launcher:port PORT`
 8. Change the **PORT** option to another one of the ports you've chosen
-9. Start another node (in a new terminal window) using `thor node_launcher:port IP_HERE`
+9. Start another node (in a new terminal window) using `thor node_launcher:port PORT`
 10. Repeat steps 6 & 7 for as many nodes as you wish to run.
 
 ### Simulating a Transaction
