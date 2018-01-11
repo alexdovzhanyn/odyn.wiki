@@ -28,6 +28,12 @@ After setting up your nodes, you may want to simulate a transaction between the 
 require 'net/http'
 require_relative 'lib/transaction.rb'
 
+def parameterize(params)
+  # Transforms a hash to a parameter string
+  # E.x. {a: 'something', b: 'otherthing'} => 'a=something&b=otherthing'
+  URI.escape(params.collect{|k,v| "#{k}=#{v}"}.join('&'))
+end
+
 tx = Transaction.new(SENDER_PUBLIC_KEY, AMOUNT)
 Net::HTTP.new(IP_ADDRESS_HERE, PORT_OF_ONE_OF_THE_NODES).post(
   "/transactions/new", 
