@@ -47,7 +47,7 @@ The result should be a post request from one of the nodes to the others, notifyi
 Wallets are based on ECDSA encryption key pairs. To generate a keypair, pop open irb and run:
 
 ```ruby
-require 'wallet/wallet.rb'
+require_relative 'wallet/wallet.rb'
 
 wallet = Wallet.new
 ```
