@@ -7,7 +7,7 @@ In order to develop parts of the blockchain that include communication between n
 
 1. Finding your external IP address
 2. Choosing a port for these nodes to run on. Ports 9999 and 9998 are a good option.
-3. You must port forward any ports you choose to use for your nodes
+3. You must port forward any ports you choose to use for your nodes. The miner runs on port 3333, make sure this port is being forwarded as well.
 4. In the nodes.txt file, make one entry per node that you expect to run. An example would look like:
 ```
 63.123.1.43:9999
@@ -15,11 +15,9 @@ In order to develop parts of the blockchain that include communication between n
 63.123.1.43:9997
 ```
 5. Notice how all IPs are the same, only the ports are different.
-6. Open up the node.rb file, change the **PORT** option to one of the ports you specify
-7. Start the node by running `thor node_launcher:port PORT`
-8. Change the **PORT** option to another one of the ports you've chosen
-9. Start another node (in a new terminal window) using `thor node_launcher:port PORT`
-10. Repeat steps 6 & 7 for as many nodes as you wish to run.
+6. Start the node by running `thor node_launcher:port PORT`
+7. Start another node (in a new terminal window) using `thor node_launcher:port PORT`
+8. After starting one or more nodes, start the miner by running `ruby miner/miner.rb`. It is important to run this after your a node has already been run.
 
 ### Simulating a Transaction
 
