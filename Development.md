@@ -23,6 +23,7 @@ In order to develop parts of the blockchain that include communication between n
 
 After setting up your nodes, you may want to simulate a transaction between the nodes. A good way to test this is by popping open irb and running:
 ```ruby
+require 'yaml'
 require 'net/http'
 require_relative 'lib/transaction.rb'
 
@@ -32,7 +33,7 @@ def parameterize(params)
   URI.escape(params.collect{|k,v| "#{k}=#{v}"}.join('&'))
 end
 
-tx = Base64.encode64(Marshal.dump(Transaction.new(RECIPIENT_PUBLIC_KEY, AMOUNT)))
+tx = Base64.encode64(YAML::dump(Transaction.new(RECIPIENT_PUBLIC_KEY, AMOUNT)))
 Net::HTTP.new(IP_ADDRESS_HERE, PORT_OF_ONE_OF_THE_NODES).post("/transactions/new", parameterize({transaction: tx})).body
 ```
 The result should be a post request from one of the nodes to the others, notifying them of a new transaction.
