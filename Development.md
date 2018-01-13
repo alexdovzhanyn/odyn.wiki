@@ -21,7 +21,7 @@ In order to develop parts of the blockchain that include communication between n
 
 ### Connecting nodes
 
-Nodes can be connected and cnotify each other uppon recieving new transactions.
+Nodes can be connected and notify each other uppon receiving new transactions.
 Connecting nodes via GET request:
 
 `http://0.0.0.0:9001/register_node?ip_with_port=CONNECTED_NODE_IP_HERE:CONNECTED_NODE_PORT_HERE`
