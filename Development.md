@@ -19,6 +19,24 @@ In order to develop parts of the blockchain that include communication between n
 7. Start another node (in a new terminal window) using `thor node_launcher:port PORT`
 8. After starting one or more nodes, start the miner by running `ruby miner/miner.rb`. It is important to run this after your a node has already been run.
 
+### Connecting nodes
+
+Nodes can be connected and cnotify each other uppon recieving new transactions.
+Connecting nodes via GET request:
+
+`http://0.0.0.0:9001/register_node?ip_with_port=CONNECTED_NODE_IP_HERE:CONNECTED_NODE_PORT_HERE`
+
+Or using irb:
+```ruby
+require 'net/http
+request = Net::HTTP.new(NODE_IP_HERE, NODE_PORT_HERE)
+request.get('/register_node?ip_with_port=CONNECTED_NODE_IP_HERE:CONNECTED_NODE_PORT_HERE').body
+```
+As a response you'll see a confirmation node response with a node list:
+
+`{"nodes":[CONNECTED_NODE_IP_HERE:CONNECTED_NODE_PORT_HERE]}`
+
+
 ### Simulating a Transaction
 
 After setting up your nodes, you may want to simulate a transaction between the nodes. A good way to test this is by popping open irb and running:
